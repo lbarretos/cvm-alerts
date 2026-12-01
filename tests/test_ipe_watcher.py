@@ -1,7 +1,8 @@
 import io
 import json
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from unittest.mock import MagicMock, patch, call
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import pytest
@@ -460,7 +461,8 @@ def test_load_last_run_date_returns_yesterday_when_missing(tmp_path, monkeypatch
     import ipe_watcher
     monkeypatch.setattr(ipe_watcher, "LAST_RUN_DATE_FILE", tmp_path / "last_run_date.txt")
     result = ipe_watcher.load_last_run_date()
-    assert result == date.today() - timedelta(days=1)
+    today_in_brazil = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    assert result == today_in_brazil - timedelta(days=1)
 
 
 def test_load_last_run_date_reads_existing_file(tmp_path, monkeypatch):
