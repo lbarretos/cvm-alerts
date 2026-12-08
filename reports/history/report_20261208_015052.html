@@ -1,0 +1,632 @@
+
+        <!DOCTYPE html>
+        <html lang="pt-BR">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>CVM358 Data Extraction Report</title>
+            <style>
+                body {
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                    line-height: 1.6;
+                    margin: 0;
+                    padding: 20px;
+                    background-color: #f5f5f5;
+                }
+                .container {
+                    max-width: 1200px;
+                    margin: 0 auto;
+                    background-color: white;
+                    padding: 30px;
+                    border-radius: 10px;
+                    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+                .header {
+                    text-align: center;
+                    margin-bottom: 30px;
+                    padding-bottom: 20px;
+                    border-bottom: 2px solid #eee;
+                }
+                .header h1 {
+                    color: #2c3e50;
+                    margin: 0;
+                    font-size: 2.5em;
+                }
+                .section {
+                    margin-bottom: 30px;
+                    padding: 20px;
+                    background-color: #f8f9fa;
+                    border-radius: 8px;
+                    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+                }
+                .section h2 {
+                    color: #2c3e50;
+                    margin-top: 0;
+                    font-size: 1.5em;
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                }
+                .metric {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 10px 0;
+                    border-bottom: 1px solid #eee;
+                }
+                .metric:last-child {
+                    border-bottom: none;
+                }
+                .metric-label {
+                    color: #666;
+                    font-size: 1.1em;
+                }
+                .metric-value {
+                    font-weight: bold;
+                    color: #2c3e50;
+                }
+                .highlight {
+                    color: #3498db;
+                    font-weight: bold;
+                }
+                .footer {
+                    text-align: center;
+                    margin-top: 40px;
+                    padding-top: 20px;
+                    border-top: 2px solid #eee;
+                    color: #666;
+                }
+                .companies-list {
+                    max-height: 400px;
+                    overflow-y: auto;
+                    margin-top: 15px;
+                }
+                .company-item {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    padding: 10px;
+                    border-bottom: 1px solid #eee;
+                    background-color: white;
+                }
+                .company-item:last-child {
+                    border-bottom: none;
+                }
+                .company-name {
+                    font-weight: 500;
+                    color: #2c3e50;
+                }
+                .company-cnpj {
+                    color: #666;
+                    font-size: 0.9em;
+                }
+                .table-container {
+                    overflow-x: auto;
+                    margin-top: 15px;
+                }
+                .agribusiness-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    font-size: 0.9em;
+                }
+                .agribusiness-table th, .agribusiness-table td {
+                    padding: 10px;
+                    text-align: left;
+                    border-bottom: 1px solid #eee;
+                }
+                .agribusiness-table th {
+                    background-color: #f1f1f1;
+                    font-weight: 600;
+                }
+                .agribusiness-table tr:hover {
+                    background-color: #f9f9f9;
+                }
+                .positive {
+                    color: #27ae60;
+                }
+                .negative {
+                    color: #e74c3c;
+                }
+                @media (max-width: 768px) {
+                    .container {
+                        padding: 15px;
+                    }
+                    .section {
+                        padding: 15px;
+                    }
+                    .company-item {
+                        flex-direction: column;
+                        align-items: flex-start;
+                        gap: 5px;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="container">
+                <div class="header">
+                    <h1>📊 CVM358 Data Extraction Report</h1>
+                </div>
+                
+                <div class="section">
+                    <h2>🕒 Run Information</h2>
+                    <div class="metric">
+                        <span class="metric-label">Run Time</span>
+                        <span class="metric-value">2026-12-08 01:50:52</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Latest Data Available</span>
+                        <span class="metric-value">2026-11</span>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>📈 Total Records</h2>
+                    <div class="metric">
+                        <span class="metric-label">Consolidated</span>
+                        <span class="metric-value highlight">402,831</span>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>✨ New Records Since Last Run</h2>
+                    <div class="metric">
+                        <span class="metric-label">Consolidated</span>
+                        <span class="metric-value highlight">511</span>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🏢 Unique Companies</h2>
+                    <div class="metric">
+                        <span class="metric-label">Consolidated</span>
+                        <span class="metric-value highlight">768</span>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2>📋 Companies Reported in 2026-11</h2>
+                    <div class="companies-list">
+                        
+                <div class="company-item">
+                    <span class="company-name">AERIS IND. E COM. DE EQUIP. PARA GER. DE ENG. S.A.</span>
+                    <span class="company-cnpj">CNPJ: 12.528.708/0001-07</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">ALFA HOLDINGS S.A.</span>
+                    <span class="company-cnpj">CNPJ: 17.167.396/0001-69</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">ALLOS S.A.</span>
+                    <span class="company-cnpj">CNPJ: 05.878.397/0001-32</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">AMPLA ENERGIA E SERVIÇOS S.A.</span>
+                    <span class="company-cnpj">CNPJ: 33.050.071/0001-58</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">AURA MINERALS INC</span>
+                    <span class="company-cnpj">CNPJ: 07.857.093/0001-14</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BANCO DA AMAZÔNIA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 04.902.979/0001-44</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BANCO DO ESTADO DE SERGIPE SA</span>
+                    <span class="company-cnpj">CNPJ: 13.009.717/0001-46</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BANCO DO ESTADO DO PARÁ S/A.</span>
+                    <span class="company-cnpj">CNPJ: 04.913.711/0001-08</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BANESTES SA BANCO DO ESTADO DO ESPIRITO SANTO</span>
+                    <span class="company-cnpj">CNPJ: 28.127.603/0001-78</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BBM LOGÍSTICA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 01.107.327/0001-20</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BEMOBI MOBILE TECH S.A.</span>
+                    <span class="company-cnpj">CNPJ: 09.042.817/0001-05</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BLAU FARMACÊUTICA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 58.430.828/0001-60</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BRISANET SERVIÇOS DE TELECOMUNICAÇÕES S.A.</span>
+                    <span class="company-cnpj">CNPJ: 04.601.397/0001-28</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">BRQ SOLUÇÕES EM INFORMÁTICA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 36.542.025/0001-64</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CAMBUCI SA</span>
+                    <span class="company-cnpj">CNPJ: 61.088.894/0001-08</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CIA ENERG CEARA - COELCE</span>
+                    <span class="company-cnpj">CNPJ: 07.047.251/0001-70</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CIA ENERG MINAS GERAIS - CEMIG</span>
+                    <span class="company-cnpj">CNPJ: 17.155.730/0001-64</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CIA. DE SANEAMENTO DO PARANÁ - SANEPAR</span>
+                    <span class="company-cnpj">CNPJ: 76.484.013/0001-45</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CLARO TELECOM PARTICIPAÇÕES S.A.</span>
+                    <span class="company-cnpj">CNPJ: 07.043.628/0001-13</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CLI SUL S.A.</span>
+                    <span class="company-cnpj">CNPJ: 43.514.079/0001-81</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CM HOSPITALAR S.A</span>
+                    <span class="company-cnpj">CNPJ: 12.420.164/0001-57</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">COGNA EDUCAÇÃO S.A.</span>
+                    <span class="company-cnpj">CNPJ: 02.800.026/0001-40</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">COMPANHIA DE FIACAO E TECIDOS CEDRO E CACHOEIRA</span>
+                    <span class="company-cnpj">CNPJ: 17.245.234/0001-00</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">COMPANHIA ENERGÉTICA DE BRASÍLIA - CEB</span>
+                    <span class="company-cnpj">CNPJ: 00.070.698/0001-11</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">COMPANHIA ENERGÉTICA JAGUARA</span>
+                    <span class="company-cnpj">CNPJ: 28.925.264/0001-75</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">COMPANHIA ENERGÉTICA MIRANDA</span>
+                    <span class="company-cnpj">CNPJ: 28.942.127/0001-49</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">COMPANHIA ENERGÉTICA SINOP S.A.</span>
+                    <span class="company-cnpj">CNPJ: 19.527.586/0001-75</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CONSERVAS ODERICH SA</span>
+                    <span class="company-cnpj">CNPJ: 97.191.902/0001-94</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CORREDOR LOGÍSTICA E INFRAESTRUTURA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 15.114.494/0001-02</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">CURY CONSTRUTORA E INCORPORADORA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 08.797.760/0001-83</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">D1000 VAREJO FARMA PARTICIPAÇÕES S.A.</span>
+                    <span class="company-cnpj">CNPJ: 12.108.897/0001-50</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">DESKTOP S.A</span>
+                    <span class="company-cnpj">CNPJ: 08.170.849/0001-15</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">DOHLER S.A.</span>
+                    <span class="company-cnpj">CNPJ: 84.683.408/0001-03</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">DOTZ S.A.</span>
+                    <span class="company-cnpj">CNPJ: 18.174.270/0001-84</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">ELECTRO AÇO ALTONA S/A</span>
+                    <span class="company-cnpj">CNPJ: 82.643.537/0001-34</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">ELETROPAULO METROP. ELET. SAO PAULO S.A.</span>
+                    <span class="company-cnpj">CNPJ: 61.695.227/0001-93</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">EMCCAMP RESIDENCIAL S.A.</span>
+                    <span class="company-cnpj">CNPJ: 19.403.252/0001-90</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">ENGIE BRASIL ENERGIA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 02.474.103/0001-19</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">EUCATEX S.A. INDUSTRIA E COMERCIO</span>
+                    <span class="company-cnpj">CNPJ: 56.643.018/0001-66</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">FERREIRA GOMES ENERGIA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 12.489.315/0001-23</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">FOZ DO RIO CLARO ENERGIA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 07.823.262/0001-03</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">GRENDENE SA</span>
+                    <span class="company-cnpj">CNPJ: 89.850.341/0001-60</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">GRUPO MULTILASER S.A.</span>
+                    <span class="company-cnpj">CNPJ: 59.717.553/0001-02</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">GSH CORP PARTICIPAÇÕES S.A.</span>
+                    <span class="company-cnpj">CNPJ: 08.397.078/0001-01</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">GUARARAPES CONFECÇÕES SA</span>
+                    <span class="company-cnpj">CNPJ: 08.402.943/0001-52</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">HAGA S.A. INDÚSTRIA E COMÉRCIO</span>
+                    <span class="company-cnpj">CNPJ: 30.540.991/0001-66</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">JHSF PARTICIPAÇÕES SA</span>
+                    <span class="company-cnpj">CNPJ: 08.294.224/0001-65</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">KEPLER WEBER SA</span>
+                    <span class="company-cnpj">CNPJ: 91.983.056/0001-69</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">LET'S RENT A CAR S.A.</span>
+                    <span class="company-cnpj">CNPJ: 00.873.894/0001-24</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">LIFEMED INDUSTRIAL DE EQUIP. E ART. MEDICOS E HOSP. S.A.</span>
+                    <span class="company-cnpj">CNPJ: 02.357.251/0001-53</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">LOG COMMERCIAL PROPERTIES E PARTICIPAÇÕES</span>
+                    <span class="company-cnpj">CNPJ: 09.041.168/0001-10</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">LOJAS QUERO QUERO S.A.</span>
+                    <span class="company-cnpj">CNPJ: 96.418.264/0218-02</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">M. DIAS BRANCO SA IND E COM DE ALIMENTOS</span>
+                    <span class="company-cnpj">CNPJ: 07.206.816/0001-15</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">MADERO INDÚSTRIA E COMÉRCIO S.A.</span>
+                    <span class="company-cnpj">CNPJ: 13.783.221/0004-78</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">MANGELS INDUSTRIAL S.A.</span>
+                    <span class="company-cnpj">CNPJ: 61.065.298/0001-02</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">MELNICK DESENVOLVIMENTO IMOBILIÁRIO S.A.</span>
+                    <span class="company-cnpj">CNPJ: 12.181.987/0001-77</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">MINASMAQUINAS SA</span>
+                    <span class="company-cnpj">CNPJ: 17.161.241/0001-15</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">MOURA DUBEUX ENGENHARIA S/A</span>
+                    <span class="company-cnpj">CNPJ: 12.049.631/0001-84</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">OCEÂNICA ENGENHARIA E CONSULTORIA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 29.980.141/0001-08</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">PATRIMAR ENGENHARIA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 23.236.821/0001-27</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">PLASCAR PARTICIPAÇÕES INDUSTRIAIS S.A</span>
+                    <span class="company-cnpj">CNPJ: 51.928.174/0001-50</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">POLPAR S.A.</span>
+                    <span class="company-cnpj">CNPJ: 59.789.545/0001-71</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">PRINER SERVIÇOS INDUSTRIAIS S.A.</span>
+                    <span class="company-cnpj">CNPJ: 18.593.815/0001-97</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">QUALITY SOFTWARE S.A.</span>
+                    <span class="company-cnpj">CNPJ: 35.791.391/0001-94</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">RAIA DROGASIL S.A.</span>
+                    <span class="company-cnpj">CNPJ: 61.585.865/0001-51</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">SANEAMENTO DE GOIAS SA</span>
+                    <span class="company-cnpj">CNPJ: 01.616.929/0001-02</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">SANSUY SA INDÚSTRIA  DE PLASTICOS</span>
+                    <span class="company-cnpj">CNPJ: 14.807.945/0001-24</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">SUZANO HOLDING S.A.</span>
+                    <span class="company-cnpj">CNPJ: 60.651.809/0001-05</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TECBLU - TECELAGEM BLUMENAU S/A.</span>
+                    <span class="company-cnpj">CNPJ: 08.424.178/0001-71</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TECHNOS SA</span>
+                    <span class="company-cnpj">CNPJ: 09.295.063/0001-97</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TEGMA GESTÃO LOGÍSTICA SA</span>
+                    <span class="company-cnpj">CNPJ: 02.351.144/0001-18</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TEGRA INCORPORADORA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 30.213.493/0001-09</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TRACK & FIELD CO S.A</span>
+                    <span class="company-cnpj">CNPJ: 59.418.806/0001-47</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TRANSBRASILIANA CONCESSIONÁRIA DE RODOVIA SA</span>
+                    <span class="company-cnpj">CNPJ: 09.074.183/0001-64</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TREVISA  INVESTIMENTOS SA</span>
+                    <span class="company-cnpj">CNPJ: 92.660.570/0001-26</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">TRISUL S/A</span>
+                    <span class="company-cnpj">CNPJ: 08.811.643/0001-27</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">UNIFIQUE TELECOMUNICAÇÕES S.A.</span>
+                    <span class="company-cnpj">CNPJ: 02.255.187/0001-08</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">USINAS SID DE MINAS GERAIS S.A.-USIMINAS</span>
+                    <span class="company-cnpj">CNPJ: 60.894.730/0001-05</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">VALID SOLUÇÕES S.A.</span>
+                    <span class="company-cnpj">CNPJ: 33.113.309/0001-47</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">VIX LOGÍSTICA S/A</span>
+                    <span class="company-cnpj">CNPJ: 32.681.371/0001-72</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">WESTWING COMÉRCIO VAREJISTA S.A.</span>
+                    <span class="company-cnpj">CNPJ: 14.776.142/0001-50</span>
+                </div>
+            
+                <div class="company-item">
+                    <span class="company-name">WETZEL S.A.</span>
+                    <span class="company-cnpj">CNPJ: 84.683.671/0001-94</span>
+                </div>
+            
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>🌾 Agribusiness & Food & Beverage Companies - 2026-11</h2>
+                    <p>This section shows trading activities for agribusiness and food & beverage companies in the latest available month.</p>
+                    <p>Positive values indicate purchases, negative values indicate sales.</p>
+                    
+                <div class="table-container">
+                    <table class="agribusiness-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Asset Type</th>
+            <th>Conselho de Administração ou Vinculado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            <tr><td>M. DIAS BRANCO SA IND E COM DE ALIMENTOS</td><td>Ações</td><td class='positive'>1,500</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            
+                </div>
+                
+                <div class="footer">
+                    <p>Report generated by CVM358 Data Extractor</p>
+                </div>
+            </div>
+        </body>
+        </html>
+        
