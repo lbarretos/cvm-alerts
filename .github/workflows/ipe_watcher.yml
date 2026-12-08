@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for f in datasets/ipe_processed_ids.json datasets/ipe_last_run_date.txt datasets/ipe_skipped_log.csv; do
+          for f in datasets/ipe_processed_ids.json datasets/ipe_last_run_date.txt datasets/ipe_skipped_log.csv alerts/ipe_alerts.jsonl; do
             [ -f "$f" ] && git add "$f"
           done
           if git diff --cached --quiet; then
