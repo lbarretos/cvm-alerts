@@ -55,6 +55,9 @@ PROCESSED_IDS_FILE  = Path("datasets/ipe_processed_ids.json")
 ALERT_SENT_MARKER  = Path(".alert_sent")
 LAST_RUN_DATE_FILE  = Path("datasets/ipe_last_run_date.txt")
 SKIPPED_LOG_FILE   = Path("datasets/ipe_skipped_log.csv")
+# Arquivo (JSONL) com os alertas efetivamente entregues: metadados + resumo.
+# Serve para consumo offline (sem baixar o PDF, que só é acessível nos runners).
+ALERTS_FILE        = Path("alerts/ipe_alerts.jsonl")
 INDEX_LATEST_FILE  = Path("datasets/ipe_index_latest.csv")
 CNPJ_MAP_FILE      = Path("config/cnpj_map.yaml")
 SYSTEM_PROMPT_FILE = Path("config/system_prompt_ipe.txt")
@@ -557,6 +560,36 @@ def call_llm(doc_type: str, company: str, date_str: str, text: str) -> str | Non
         return None
 
 
+def archive_alert(row: pd.Series, summary: str | None, doc_hash: str) -> None:
+    """Append a delivered alert to alerts/ipe_alerts.jsonl.
+
+    The PDF is only reachable from GitHub Actions runners, so this archive is
+    the way downstream tools (or the analyst) can read what was sent without
+    re-downloading anything. Failures here must never break delivery.
+    """
+    record = {
+        "archived_at": datetime.now(ZoneInfo("UTC")).isoformat(timespec="seconds"),
+        "doc_hash": doc_hash,
+        "ccvm": _present(row.get("ccvm")),
+        "ticker": _present(row.get("TICKER")),
+        "empresa": row.get("DENOM_CIA", ""),
+        "data_ref": _present(row.get("DT_REF")),
+        "categoria": _present(row.get("CATEG_DOC")),
+        "tipo": _present(row.get("TIPO_DOC")),
+        "assunto": _present(row.get("ASSUNTO")),
+        "versao": _present(row.get("VERS_DOC")),
+        "situacao": _present(row.get("Situacao")),
+        "link": _present(row.get("LINK_DOC")),
+        "resumo": summary or "",
+    }
+    try:
+        ALERTS_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with ALERTS_FILE.open("a", encoding="utf-8") as fh:
+            fh.write(json.dumps(record, ensure_ascii=False) + "\n")
+    except Exception as exc:
+        logger.warning("Falha ao arquivar alerta (%.12s): %s", doc_hash, exc)
+
+
 def send_notification(row: pd.Series, summary: str | None) -> bool:
     """Send one document alert. Returns True if every recipient received it."""
     doc_type = row.get("CATEG_DOC", "Documento")
@@ -715,6 +748,7 @@ def main() -> None:
     df["CNPJ_CIA"]     = df["ccvm"].map(lambda c: company_map[c]["cnpj"])
     df["DENOM_CIA"]    = df["ccvm"].map(lambda c: company_map[c]["denom"])
     df["_cnpj_digits"] = df["ccvm"].map(lambda c: company_map[c]["cnpj_digits"])
+    df["TICKER"]       = df["ccvm"].map(lambda c: company_map[c].get("ticker", ""))
 
     for _, row in df.iterrows():
         categ = str(row.get("CATEG_DOC", ""))
@@ -783,6 +817,7 @@ def main() -> None:
             logger.error("Notification not delivered: %s", link)
             undelivered += 1
             continue
+        archive_alert(row, summary, doc_hash)
         processed.add(doc_hash)
         # Persist after each delivery: a crash later in the run must not
         # cause already-sent alerts to be sent again.
