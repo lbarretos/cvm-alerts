@@ -170,14 +170,19 @@ def company_block(cnpj: str, g: pd.DataFrame, coverage: dict[str, dict], updated
 
 def weekly_summary(df: pd.DataFrame, coverage: dict[str, dict], today: date,
                    state: dict[str, str]) -> tuple[str, list[str], dict[str, str]]:
-    """Build the weekly summary.
+    """Build the P1/P2 summary.
 
     Returns (header, company_blocks, new_state). Blocks are only produced for
-    companies whose highlights are new or changed versus `state`; new_state
-    holds only the current month's fingerprints.
+    companies whose highlights are new or changed versus `state` — the day-12
+    run sends nothing when the day-11 alert is still current. new_state holds
+    only the current month's fingerprints.
     """
     month = latest_disclosed_month(today)
     picked = highlights(trade_lines(df, coverage, month))
+    # A later run (day 12) already has this month in `state`. Same fingerprint
+    # means the day-11 alert still matches: nothing to send. A missing or
+    # different fingerprint is a late filing, still subject to P1/P2.
+    follow_up = any(str(k).endswith(f"|{month}") for k in state)
     new_state: dict[str, str] = {}
     blocks = []
     for cnpj, g in sorted(picked.items(), key=lambda kv: coverage[kv[0]]['denom']):
@@ -187,7 +192,8 @@ def weekly_summary(df: pd.DataFrame, coverage: dict[str, dict], today: date,
         if state.get(key) == fp:
             continue
         blocks.append(company_block(cnpj, g, coverage, updated=key in state))
-    header = f"📊 *Insiders — {month_label(month)}* (destaques P1/P2 da cobertura)\n\n"
+    kind = "entregas atrasadas, P1/P2" if follow_up else "destaques P1/P2 da cobertura"
+    header = f"📊 *Insiders — {month_label(month)}* ({kind})\n\n"
     return header, blocks, new_state
 
 

@@ -127,6 +127,44 @@ def test_weekly_summary_resends_changed_company_marked_updated():
     assert blocks[0].startswith("*LOCALIZA FLEET S.A.* (RENT3) — atualizado")
 
 
+def test_day12_sends_only_late_filings_that_meet_p1_or_p2():
+    """Day 12 repeats the pipeline. Unchanged day-11 alerts stay quiet.
+
+    A late trade is sent only when it creates a new P1/P2 company or changes
+    one already sent. Below both thresholds, it is dropped.
+    """
+    day11 = pd.DataFrame([
+        _row(RENT, "2026-10-01", CTRL, "Compra à vista", 10_000, 600_000),
+        _row(ECOR, "2026-10-01", CTRL, "Compra à vista", 1_000, 400_000),
+    ])
+    _, blocks, state = alerts.weekly_summary(day11, COVERAGE, date(2026, 11, 11), {})
+    assert len(blocks) == 1 and "LOCALIZA" in blocks[0]
+
+    still_small = pd.concat([day11, pd.DataFrame([
+        _row(ECOR, "2026-10-01", DIR, "Compra à vista", 100, 50_000),
+    ])])
+    _, blocks, state2 = alerts.weekly_summary(still_small, COVERAGE, date(2026, 11, 12), state)
+    assert blocks == []
+    assert state2 == state
+
+    crosses_p1 = pd.concat([day11, pd.DataFrame([
+        _row(ECOR, "2026-10-01", CTRL, "Compra à vista", 2_000, 200_000),
+    ])])
+    header, blocks, _ = alerts.weekly_summary(crosses_p1, COVERAGE, date(2026, 11, 12), state)
+    assert "atrasadas" in header
+    assert blocks == [
+        "*ECORODOVIAS* (ECOR3)\n"
+        "• Controlador comprou 3.000 ações, valor R$ 600 mil, preço médio R$ 200,00"
+    ]
+
+    changed = pd.concat([day11, pd.DataFrame([
+        _row(RENT, "2026-10-01", CTRL, "Compra à vista", 1_000, 80_000),
+    ])])
+    _, blocks, _ = alerts.weekly_summary(changed, COVERAGE, date(2026, 11, 12), state)
+    assert len(blocks) == 1
+    assert blocks[0].startswith("*LOCALIZA FLEET S.A.* (RENT3) — atualizado")
+
+
 def test_weekly_summary_ignores_previous_month():
     """On 2026-11-12 the latest month is October: September is never sent."""
     _, blocks, state = alerts.weekly_summary(_sept_df(), COVERAGE, date(2026, 11, 12), {})

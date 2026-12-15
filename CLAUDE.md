@@ -5,7 +5,7 @@
 **cvm-alerts** manda alertas no Telegram para as empresas da cobertura (`config/cnpj_map.yaml`):
 
 1. **Documentos IPE** (Fato Relevante, Comunicados, Avisos) com resumo por LLM — `ipe_watcher.py`, a cada 3 h (09h–21h BRT).
-2. **Negociações de insiders (VLMO)** — aviso diário (PDF via B3, em `ipe_watcher.py`) e resumo semanal de destaques P1/P2 (CSV de dados abertos da CVM, em `br_stock_trading.py`).
+2. **Negociações de insiders (VLMO)** — aviso diário (PDF via B3, em `ipe_watcher.py`) e resumo de destaques P1/P2 no dia 11, com repescagem no dia 12 (CSV de dados abertos da CVM, em `br_stock_trading.py`).
 
 ### Fluxo do watcher (`ipe_watcher.py`)
 
@@ -64,7 +64,7 @@ Telegram (um bloco por empresa) + reports/latest_report.html
 - Linhas agregadas por empresa, cargo e sentido: `• Controlador comprou X ações, valor Y, preço médio Z`.
 - Semanal: só ações/units, só compra, venda e recompra com valor > 0.
 - **P1**: Controlador / Conselho de Administração / Diretor com linha > R$ 500 mil. **P2**: total negociado pela empresa no mês > R$ 2 mi. Não há P3.
-- O semanal envia cada empresa uma vez por mês de referência e de novo só se os números mudarem ("atualizado"). O estado só é gravado após a entrega.
+- O resumo sai no dia 11 (09h07 BRT). No dia 12 o mesmo pipeline roda de novo e só envia empresa P1/P2 que não saiu no dia 11, ou cujos números mudaram ("atualizado"). O estado só é gravado após a entrega.
 - O CSV da CVM só traz insiders (não identifica a pessoa); recompra pela companhia aparece apenas quando a descrição cita "recompra". O aviso diário (PDF) traz a seção de tesouraria.
 
 ### Estado
@@ -161,7 +161,7 @@ Exemplo de resposta da B3: `SAMPLE_B3_XML` em `tests/test_ipe_watcher.py`. O wor
 | Workflow | Arquivo | Quando | Faz |
 |---|---|---|---|
 | B3 IPE & VLMO Monitor | `ipe_watcher.yml` | a cada 3 h, 09h–21h BRT, seg–sex | roda o watcher; commita o estado (mesmo se falhar) |
-| CVM Weekly VLMO Pipeline | `vlmo_weekly.yml` | segunda 09h07 BRT | resumo semanal; artifact `vlmo-consolidated` (90 dias); commita estado e relatório |
+| CVM Weekly VLMO Pipeline | `vlmo_weekly.yml` | dias 11 e 12, 09h07 BRT | dia 11: resumo do mês fechado; dia 12: só P1/P2 atrasado; artifact `vlmo-consolidated` (90 dias); commita estado e relatório |
 | Tests | `tests.yml` | PR, push na `main`, segunda (auditoria) | pytest; `pip-audit`; busca de credenciais no código |
 
 Os dois primeiros mandam aviso no Telegram quando falham. O watcher grava `.alert_sent` quando já alertou ele mesmo (credencial, B3 fora do ar), e o aviso genérico não se repete.

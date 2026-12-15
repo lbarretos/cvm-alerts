@@ -2,9 +2,11 @@ name: CVM Weekly VLMO Pipeline
 
 on:
   schedule:
-    # Monday 09:07 BRT (12:07 UTC). Off the top of the hour, where scheduled
-    # runs get delayed the most.
-    - cron: '7 12 * * 1'
+    # 09:07 BRT (12:07 UTC), off the top of the hour.
+    # Day 11: P1/P2 summary of the month that just closed.
+    # Day 12: same pipeline. Telegram only for a P1/P2 company that was
+    # not sent on the 11th, or whose figures changed after that send.
+    - cron: '7 12 11,12 * *'
   workflow_dispatch:
 
 permissions:
