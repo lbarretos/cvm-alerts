@@ -59,7 +59,8 @@ Cada documento é enviado uma vez (dedup por hash em `datasets/ipe_processed_ids
 | Aviso | Quando | Conteúdo |
 |---|---|---|
 | Diário | quando chega formulário VLMO novo (via `ipe_watcher.py`) | todas as negociações da empresa no mês |
-| Semanal | segunda, 09h BRT (`br_stock_trading.py`) | só destaques P1/P2, por empresa |
+| Resumo | dia 11, 09h07 BRT (`br_stock_trading.py`) | destaques P1/P2, por empresa |
+| Repescagem | dia 12, 09h07 BRT (o mesmo pipeline) | só P1/P2 que não saiu no dia 11, ou cujos números mudaram |
 
 Formato:
 
@@ -71,7 +72,7 @@ Formato:
 
 - Só o **último mês divulgado** (os formulários vencem 10 dias após o fim do mês; meses anteriores nunca são avisados).
 - **P1**: Controlador, Conselho de Administração ou Diretor com mais de R$ 500 mil. **P2**: empresa com mais de R$ 2 mi negociados no mês.
-- O resumo semanal manda cada empresa uma vez por mês; se os números mudarem (entrega atrasada, nova versão), ela volta marcada "atualizado".
+- O resumo sai no dia 11 e manda cada empresa uma vez naquele mês. No dia 12, empresa que já saiu com os mesmos números não é reenviada. Entra só quem passou a ser P1/P2, ou quem já tinha saído e os números mudaram (marcada "atualizado").
 - O dado semanal vem do CSV de dados abertos da CVM, que só traz insiders: recompra pela própria companhia só aparece quando a descrição do movimento cita "recompra". O aviso diário, lido do PDF, traz a seção de tesouraria.
 
 ## Workflows
@@ -79,14 +80,14 @@ Formato:
 | Workflow | Arquivo | Quando |
 |---|---|---|
 | B3 IPE & VLMO Monitor | `ipe_watcher.yml` | a cada 3 h, 09h–21h BRT, seg–sex |
-| CVM Weekly VLMO Pipeline | `vlmo_weekly.yml` | segunda, 09h07 BRT |
+| CVM Weekly VLMO Pipeline | `vlmo_weekly.yml` | dias 11 e 12, 09h07 BRT |
 | Tests | `tests.yml` | todo PR e push na `main`; auditoria de dependências toda segunda |
 
 Rodar manualmente: **Actions → [workflow] → Run workflow**.
 
 Se um workflow falhar, chega um aviso no Telegram com o link da execução (o watcher não repete o aviso quando ele mesmo já alertou, como em senha expirada).
 
-O CSV consolidado do VLMO (~20 MB) fica como artifact da execução semanal (`vlmo-consolidated`, 90 dias), não no git.
+O CSV consolidado do VLMO (~20 MB) fica como artifact da execução (`vlmo-consolidated`, 90 dias), não no git.
 
 ## Estrutura
 
